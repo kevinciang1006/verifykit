@@ -14,8 +14,8 @@ export default defineConfig(({ mode }) => ({
           name: 'verifykit_sdk',
           entry:
             mode === 'production'
-              ? '/verifykit/sdk/assets/remoteEntry.js'
-              : 'http://localhost:5174/assets/remoteEntry.js',
+              ? '/verifykit/sdk/remoteEntry.js'
+              : 'http://localhost:5174/remoteEntry.js',
         },
       },
       shared: {

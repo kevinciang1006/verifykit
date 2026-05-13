@@ -15,6 +15,11 @@
     "lint": "eslint .",
     "format": "prettier --write ."
   },
+  "pnpm": {
+    "overrides": {
+      "resolve": "1.22.10"
+    }
+  },
   "devDependencies": {
     "@eslint/js": "^9.12.0",
     "@playwright/test": "^1.48.0",

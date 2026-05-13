@@ -1,0 +1,47 @@
+.verifykit-root {
+  --vk-color-bg: #ffffff;
+  --vk-color-surface: #f7f7f8;
+  --vk-color-border: #e5e7eb;
+  --vk-color-text: #111827;
+  --vk-color-text-muted: #6b7280;
+  --vk-color-primary: #2563eb;
+  --vk-color-primary-hover: #1d4ed8;
+  --vk-color-danger: #dc2626;
+  --vk-color-success: #16a34a;
+  --vk-color-warning: #d97706;
+  --vk-radius: 8px;
+  --vk-radius-sm: 4px;
+  --vk-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --vk-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  background: var(--vk-color-bg);
+  color: var(--vk-color-text);
+  font-family: var(--vk-font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.verifykit-root[data-theme='dark'] {
+  --vk-color-bg: #0b0d12;
+  --vk-color-surface: #1a1d24;
+  --vk-color-border: #2a2f3a;
+  --vk-color-text: #f3f4f6;
+  --vk-color-text-muted: #9ca3af;
+  --vk-color-primary: #60a5fa;
+  --vk-color-primary-hover: #3b82f6;
+  --vk-color-success: #4ade80;
+  --vk-color-warning: #fbbf24;
+  --vk-color-danger: #f87171;
+  --vk-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.verifykit-root *,
+.verifykit-root *::before,
+.verifykit-root *::after {
+  box-sizing: border-box;
+}
+
+.verifykit-root :focus-visible {
+  outline: 2px solid var(--vk-color-primary);
+  outline-offset: 2px;
+}

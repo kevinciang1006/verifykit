@@ -1,0 +1,202 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: var(--vk-color-surface);
+  border: 1px solid var(--vk-color-border);
+  border-radius: var(--vk-radius);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.subheading {
+  color: var(--vk-color-text-muted);
+  margin: 0 0 16px;
+}
+
+.button {
+  appearance: none;
+  border: none;
+  background: var(--vk-color-primary);
+  color: white;
+  padding: 10px 16px;
+  border-radius: var(--vk-radius-sm);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 100ms ease;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--vk-color-primary-hover);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.buttonSecondary {
+  background: transparent;
+  border: 1px solid var(--vk-color-border);
+  color: var(--vk-color-text);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--vk-color-border);
+  border-radius: var(--vk-radius-sm);
+  background: var(--vk-color-bg);
+  color: var(--vk-color-text);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.card {
+  background: var(--vk-color-bg);
+  border: 1px solid var(--vk-color-border);
+  border-radius: var(--vk-radius);
+  padding: 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badgeApproved {
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--vk-color-success);
+}
+.badgeManualReview {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--vk-color-warning);
+}
+.badgeRejected {
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--vk-color-danger);
+}
+
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.stepDot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--vk-color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vk-color-text-muted);
+  background: var(--vk-color-bg);
+}
+
+.stepDotActive {
+  border-color: var(--vk-color-primary);
+  color: var(--vk-color-primary);
+}
+
+.stepDotComplete {
+  border-color: var(--vk-color-success);
+  background: var(--vk-color-success);
+  color: white;
+}
+
+.stepConnector {
+  flex: 1;
+  height: 2px;
+  background: var(--vk-color-border);
+}
+
+.stepConnectorComplete {
+  background: var(--vk-color-success);
+}
+
+.error {
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: var(--vk-color-danger);
+  padding: 12px;
+  border-radius: var(--vk-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--vk-color-border);
+  border-top-color: var(--vk-color-primary);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.preview {
+  max-width: 100%;
+  border-radius: var(--vk-radius-sm);
+  border: 1px solid var(--vk-color-border);
+}
+
+.signalList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.signalRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--vk-color-surface);
+  border-radius: var(--vk-radius-sm);
+}
+
+.signalImpact {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.scoreBig {
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 16px; }
+  .scoreBig { font-size: 36px; }
+}

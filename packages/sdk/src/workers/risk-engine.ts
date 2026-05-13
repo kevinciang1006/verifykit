@@ -4,7 +4,7 @@ export interface RiskInput {
   document: DocumentResult
   selfie: SelfieResult
   address: AddressResult
-  now: Date
+  now?: Date
 }
 
 export interface RiskResult {
@@ -13,8 +13,11 @@ export interface RiskResult {
   signals: RiskSignal[]
 }
 
+export type RiskOutput = RiskResult
+
 export function calculateRisk(input: RiskInput): RiskResult {
-  const { document, selfie, address, now } = input
+  const { document, selfie, address } = input
+  const now = input.now ?? new Date()
   const signals: RiskSignal[] = []
   let score = 100
   let forceManualReview = false

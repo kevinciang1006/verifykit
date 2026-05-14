@@ -46,7 +46,7 @@ export function DocumentStep({ sessionId, onAdvance, onAudit }: Props) {
   return (
     <Card>
       <h2 className={styles.heading}>Upload your ID</h2>
-      <p className={styles.subheading}>Take a clear photo of the front of your driver's licence, passport, or national ID.</p>
+      <p className={styles.subheading}>Take a clear photo of the front of your driver&apos;s licence, passport, or national ID.</p>
       <label className={styles.label} htmlFor="vk-doc-file">ID document</label>
       <input id="vk-doc-file" type="file" accept="image/*" onChange={onFile} aria-label="Upload ID document" />
       {previewUrl && (

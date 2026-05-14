@@ -28,23 +28,30 @@ describe('SCENARIOS map', () => {
 })
 
 describe('getScenario', () => {
+  type MockLocation = { search: string; hash: string }
+  type MockWindow = { location: MockLocation }
+
   beforeEach(() => {
     // jsdom is not available in node env; we manually replace window
-    ;(globalThis as unknown as { window?: { location: { search: string } } }).window = { location: { search: '' } }
+    ;(globalThis as unknown as { window?: MockWindow }).window = { location: { search: '', hash: '' } }
   })
 
   it('returns default scenario when no seed param', () => {
-    ;(globalThis as unknown as { window: { location: { search: string } } }).window.location.search = ''
     expect(getScenario().name).toBe('default')
   })
 
-  it('returns named scenario when seed param matches', () => {
-    ;(globalThis as unknown as { window: { location: { search: string } } }).window.location.search = '?seed=expired'
+  it('returns named scenario when seed param is in hash (HashRouter)', () => {
+    ;(globalThis as unknown as { window: MockWindow }).window.location.hash = '#/verify?seed=expired'
     expect(getScenario().name).toBe('expired')
   })
 
+  it('returns named scenario when seed param is in search (fallback)', () => {
+    ;(globalThis as unknown as { window: MockWindow }).window.location.search = '?seed=happy'
+    expect(getScenario().name).toBe('happy')
+  })
+
   it('falls back to default for unknown seed values', () => {
-    ;(globalThis as unknown as { window: { location: { search: string } } }).window.location.search = '?seed=nonsense'
+    ;(globalThis as unknown as { window: MockWindow }).window.location.hash = '#/verify?seed=nonsense'
     expect(getScenario().name).toBe('default')
   })
 

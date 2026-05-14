@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { type RefObject, useEffect, useReducer, useRef, useState } from 'react'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { createQueryClient } from './lib/query-client'
 import { emitAudit, makeAuditEvent } from './lib/audit-log'
@@ -51,7 +51,7 @@ function reducer(state: FlowState | null, action: FlowAction): FlowState | null 
   }
 }
 
-function InnerFlow(props: VerifyKitProps & { rootRef: React.RefObject<HTMLDivElement | null> }) {
+function InnerFlow(props: VerifyKitProps & { rootRef: RefObject<HTMLDivElement | null> }) {
   const { apiKey, workspaceId, onComplete, onStepChange, rootRef } = props
   const [state, dispatch] = useReducer(reducer, null)
   const session = useVerificationSession()

@@ -1,0 +1,58 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @verifykit/sdk build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Stage SDK assets for host preview
+        run: |
+          mkdir -p packages/host/dist/sdk
+          cp -r packages/sdk/dist/* packages/host/dist/sdk/
+      - run: pnpm --filter @verifykit/host build
+      - name: Re-stage SDK into final host dist
+        run: |
+          rm -rf packages/host/dist/sdk
+          mkdir -p packages/host/dist/sdk
+          cp -r packages/sdk/dist/* packages/host/dist/sdk/
+      - run: pnpm test:e2e
+      - name: Assemble deploy directory
+        run: |
+          rm -rf deploy
+          mkdir -p deploy
+          cp -r packages/host/dist/* deploy/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: deploy
+      - id: deploy
+        uses: actions/deploy-pages@v4

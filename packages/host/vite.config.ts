@@ -26,6 +26,6 @@ export default defineConfig(({ mode }) => ({
     }),
   ],
   build: { target: 'esnext', modulePreload: false, minify: false },
-  server: { port: 5173, strictPort: true },
-  preview: { port: 4173, strictPort: true },
+  server: { port: 5173, strictPort: true, host: '127.0.0.1' },
+  preview: { port: 4173, strictPort: true, host: '127.0.0.1' },
 }))

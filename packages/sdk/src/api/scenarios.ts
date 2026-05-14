@@ -48,7 +48,10 @@ function isScenarioName(value: string): value is ScenarioName {
 
 export function getScenario(): Scenario {
   if (typeof window === 'undefined') return SCENARIOS.default
-  const seed = new URLSearchParams(window.location.search).get('seed')
+  // HashRouter puts query params inside the hash: /#/verify?seed=happy
+  const hash = window.location.hash
+  const hashSearch = hash.includes('?') ? hash.slice(hash.indexOf('?')) : window.location.search
+  const seed = new URLSearchParams(hashSearch).get('seed')
   if (seed && isScenarioName(seed)) {
     return SCENARIOS[seed]
   }

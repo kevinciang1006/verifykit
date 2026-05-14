@@ -7,7 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "pnpm -r --parallel dev",
-    "build": "pnpm --filter @verifykit/sdk build && pnpm --filter @verifykit/host build",
+    "build": "pnpm --filter @verifykit/sdk build && pnpm --filter @verifykit/host build && cp -r packages/sdk/dist packages/host/dist/sdk",
     "preview": "pnpm --filter @verifykit/host preview",
     "test": "vitest run",
     "test:e2e": "playwright test",

@@ -12,7 +12,7 @@ import type { DocumentResult, SelfieResult, AddressResult } from '../types'
 
 const failOnceState: Record<string, boolean> = {}
 
-function shouldFail(endpoint: string, baselineFailureRate: number): boolean {
+function shouldFail(endpoint: string): boolean {
   const scenario = getScenario()
   const force = scenario.forceFailures?.[endpoint as keyof NonNullable<typeof scenario.forceFailures>]
   if (force === 'always') return true
@@ -22,9 +22,8 @@ function shouldFail(endpoint: string, baselineFailureRate: number): boolean {
       failOnceState[key] = true
       return true
     }
-    return false
   }
-  return Math.random() < baselineFailureRate
+  return false
 }
 
 export const handlers = [
@@ -35,7 +34,7 @@ export const handlers = [
 
   http.post('/v1/verify/document', async () => {
     await wait(randomInRange(800, 2000))
-    if (shouldFail('/v1/verify/document', 0.1)) {
+    if (shouldFail('/v1/verify/document')) {
       return new HttpResponse(JSON.stringify({ error: 'Document upload failed' }), {
         status: 502,
         headers: { 'Content-Type': 'application/json' },
@@ -48,7 +47,7 @@ export const handlers = [
 
   http.post('/v1/verify/selfie', async () => {
     await wait(randomInRange(600, 1200))
-    if (shouldFail('/v1/verify/selfie', 0.05)) {
+    if (shouldFail('/v1/verify/selfie')) {
       return new HttpResponse(JSON.stringify({ error: 'Selfie verification failed' }), {
         status: 502,
         headers: { 'Content-Type': 'application/json' },

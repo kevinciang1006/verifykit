@@ -12,7 +12,6 @@ import { useVerificationSession } from './hooks/use-verification-session'
 import type {
   VerifyKitProps,
   VerificationStep,
-  VerificationResult,
   DocumentResult,
   SelfieResult,
   AddressResult,
@@ -27,14 +26,12 @@ type FlowState =
   | { step: 'selfie'; sessionId: string; document: DocumentResult }
   | { step: 'address'; sessionId: string; document: DocumentResult; selfie: SelfieResult }
   | { step: 'decision'; sessionId: string; document: DocumentResult; selfie: SelfieResult; address: AddressResult }
-  | { step: 'complete'; sessionId: string; result: VerificationResult }
 
 type FlowAction =
   | { type: 'SESSION'; sessionId: string }
   | { type: 'DOCUMENT'; document: DocumentResult }
   | { type: 'SELFIE'; selfie: SelfieResult }
   | { type: 'ADDRESS'; address: AddressResult }
-  | { type: 'COMPLETE'; result: VerificationResult }
 
 function reducer(state: FlowState | null, action: FlowAction): FlowState | null {
   switch (action.type) {
@@ -48,9 +45,6 @@ function reducer(state: FlowState | null, action: FlowAction): FlowState | null 
       return state
     case 'ADDRESS':
       if (state?.step === 'address') return { step: 'decision', sessionId: state.sessionId, document: state.document, selfie: state.selfie, address: action.address }
-      return state
-    case 'COMPLETE':
-      if (state?.step === 'decision') return { step: 'complete', sessionId: state.sessionId, result: action.result }
       return state
     default:
       return state
@@ -80,7 +74,7 @@ function InnerFlow(props: VerifyKitProps & { rootRef: React.RefObject<HTMLDivEle
 
   useEffect(() => {
     if (!state) return
-    if (state.step !== 'complete') onStepChange?.(state.step)
+    onStepChange?.(state.step)
   }, [state, onStepChange])
 
   const audit = (type: AuditEventType, data: Record<string, unknown>, step?: VerificationStep) => {
@@ -106,23 +100,18 @@ function InnerFlow(props: VerifyKitProps & { rootRef: React.RefObject<HTMLDivEle
   if (state.step === 'address') {
     return <AddressStep sessionId={state.sessionId} onAudit={(t, d) => audit(t, d, 'address')} onAdvance={(addr) => dispatch({ type: 'ADDRESS', address: addr })} />
   }
-  if (state.step === 'decision') {
-    return (
-      <DecisionStep
-        sessionId={state.sessionId}
-        document={state.document}
-        selfie={state.selfie}
-        address={state.address}
-        onAudit={(t, d) => audit(t, d, 'decision')}
-        onComplete={(result) => {
-          dispatch({ type: 'COMPLETE', result })
-          onComplete?.(result)
-        }}
-      />
-    )
-  }
-  // state.step === 'complete' — DecisionStep keeps rendering its final view
-  return null
+  return (
+    <DecisionStep
+      sessionId={state.sessionId}
+      document={state.document}
+      selfie={state.selfie}
+      address={state.address}
+      onAudit={(t, d) => audit(t, d, 'decision')}
+      onComplete={(result) => {
+        onComplete?.(result)
+      }}
+    />
+  )
 }
 
 export function VerifyKit(props: VerifyKitProps) {
